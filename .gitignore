@@ -1,0 +1,15 @@
+# Auth credentials (contains Magento Marketplace keys)
+src/auth.json
+
+# Docker volumes
+db_data/
+es_data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated files
+src/generated/
+src/var/
+src/pub/static/
