@@ -1,0 +1,14 @@
+{
+    "name": "kodano/module-mobile-coupon",
+    "description": "Mobile-only coupon restriction for Magento 2",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Kodano\\MobileCoupon\\": ""
+        }
+    }
+}

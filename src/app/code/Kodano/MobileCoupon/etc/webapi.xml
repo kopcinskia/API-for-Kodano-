@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+
+    <!-- GET /rest/V1/kodano/mobile-coupons -->
+    <route url="/V1/kodano/mobile-coupons" method="GET">
+        <service class="Kodano\MobileCoupon\Api\MobileCouponManagementInterface" method="getList"/>
+        <resources>
+            <resource ref="Kodano_MobileCoupon::mobile_coupon_manage"/>
+        </resources>
+    </route>
+
+    <!-- POST /rest/V1/kodano/mobile-coupons/:ruleId -->
+    <route url="/V1/kodano/mobile-coupons/:ruleId" method="POST">
+        <service class="Kodano\MobileCoupon\Api\MobileCouponManagementInterface" method="markAsMobile"/>
+        <resources>
+            <resource ref="Kodano_MobileCoupon::mobile_coupon_manage"/>
+        </resources>
+    </route>
+
+    <!-- DELETE /rest/V1/kodano/mobile-coupons/:ruleId -->
+    <route url="/V1/kodano/mobile-coupons/:ruleId" method="DELETE">
+        <service class="Kodano\MobileCoupon\Api\MobileCouponManagementInterface" method="unmarkAsMobile"/>
+        <resources>
+            <resource ref="Kodano_MobileCoupon::mobile_coupon_manage"/>
+        </resources>
+    </route>
+
+</routes>

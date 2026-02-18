@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/di.xsd">
+
+    <!-- Interface preferences -->
+    <preference for="Kodano\MobileCoupon\Api\MobileCouponManagementInterface"
+                type="Kodano\MobileCoupon\Model\MobileCouponManagement"/>
+    <preference for="Kodano\MobileCoupon\Api\Data\MobileCouponInterface"
+                type="Kodano\MobileCoupon\Model\Data\MobileCoupon"/>
+
+    <!-- Plugin: block mobile coupons on REST/frontend -->
+    <type name="Magento\Quote\Api\CouponManagementInterface">
+        <plugin name="kodano_mobile_coupon_rest_block"
+                type="Kodano\MobileCoupon\Plugin\CouponManagementPlugin"/>
+    </type>
+
+    <!-- Plugin: block mobile coupons on GraphQL without header -->
+    <type name="Magento\QuoteGraphQl\Model\Cart\SetCouponCodeOnCart">
+        <plugin name="kodano_mobile_coupon_graphql_block"
+                type="Kodano\MobileCoupon\Plugin\GraphQl\SetCouponCodeOnCartPlugin"/>
+    </type>
+
+</config>
